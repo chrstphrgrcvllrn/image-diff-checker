@@ -17,6 +17,7 @@ export default function Card({ item, view, byFrame }) {
         <h3>{title}</h3>
         <span className="score">{score}</span>
         <span className={`tag ${item.ok ? 'ok' : 'bad'}`}>{item.ok ? 'MATCH' : 'MISMATCH'}</span>
+        {item.px > 0 && <p className="note">See if just a color difference or really different.</p>}
       </div>
       {multi && view !== 'Side by side' && (
         <label className="pick muted">

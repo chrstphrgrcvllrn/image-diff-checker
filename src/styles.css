@@ -102,3 +102,5 @@ figcaption, .caption { margin-top: 6px; font-size: 12px; color: var(--muted); }
 .pick { display: block; margin-bottom: 8px; font-size: 12px; }
 .pick select { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px; }
 @media (max-width: 700px) { .upload { margin: 12px; } .slot { flex: 1 1 100%; } }
+
+.note { flex-basis: 100%; font-size: 12px; font-style: italic; color: var(--muted); }
