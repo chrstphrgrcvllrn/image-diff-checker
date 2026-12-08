@@ -1,0 +1,82 @@
+[
+  {
+    "size": "728x90",
+    "w": 728,
+    "h": 90,
+    "f": 1,
+    "lib": "images/lib/728x90_f1.jpg",
+    "psd": "images/psd/728x90_f1.png",
+    "diff": 0.1,
+    "px": 0,
+    "ok": true
+  },
+  {
+    "size": "728x90",
+    "w": 728,
+    "h": 90,
+    "f": 2,
+    "lib": "images/lib/728x90_f2.jpg",
+    "psd": "images/psd/728x90_f2.png",
+    "diff": 50.5,
+    "px": 60,
+    "ok": false
+  },
+  {
+    "size": "300x250",
+    "w": 300,
+    "h": 250,
+    "f": 1,
+    "lib": "images/lib/300x250_f1.jpg",
+    "psd": "images/psd/300x250_f1.png",
+    "diff": 0.1,
+    "px": 0,
+    "ok": true,
+    "panels": [
+      [
+        "Library",
+        "images/lib/300x250_f1.jpg"
+      ],
+      [
+        "F4 export",
+        "images/lib/300x250_f2_alt.jpg"
+      ],
+      [
+        "Board 4",
+        "images/psd/300x250_f1.png"
+      ]
+    ]
+  },
+  {
+    "size": "300x250",
+    "w": 300,
+    "h": 250,
+    "f": 2,
+    "lib": "images/lib/300x250_f2.jpg",
+    "psd": "images/psd/300x250_f2.png",
+    "diff": 1.3,
+    "px": 1,
+    "ok": true
+  },
+  {
+    "size": "300x250",
+    "w": 300,
+    "h": 250,
+    "f": 3,
+    "lib": "images/lib/300x250_f3.jpg",
+    "psd": "images/psd/300x250_f3.png",
+    "diff": 12,
+    "px": 8.4,
+    "ok": true
+  },
+  {
+    "size": "160x600",
+    "w": 160,
+    "h": 600,
+    "f": 1,
+    "lib": "images/lib/160x600_f1.jpg",
+    "psd": "images/psd/160x600_f1.png",
+    "diff": 0.5,
+    "px": 0.4,
+    "ok": true
+  }
+]
