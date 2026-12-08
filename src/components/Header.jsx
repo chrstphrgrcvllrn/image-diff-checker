@@ -12,7 +12,8 @@ export default function Header({
         <Segmented label="Group" options={groups} value={group} onChange={onGroup} />
         <button type="button" className="btn" onClick={onUpload}>Load images…</button>
         <span className="count" aria-live="polite">
-          <b className="bad-text">{counts.bad} mismatch</b> · <b className="ok-text">{counts.good} match</b>
+          <b className="bad-text">{counts.bad} mismatch</b> ·{' '}
+          <b className="warn-text">{counts.review} review</b> · <b className="ok-text">{counts.good} match</b>
         </span>
       </div>
       {sections.length > 0 && (
@@ -20,6 +21,7 @@ export default function Header({
           {sections.map((s) => (
             <a key={s.id} href={`#${s.id}`} className="chip-link">
               {s.bad > 0 && <span className="dot" title="Contains a mismatch" />}
+              {s.bad === 0 && s.review > 0 && <span className="dot warn" title="Needs review" />}
               {s.title}
               {s.bad > 0 && <span className="sr">(contains mismatch)</span>}
             </a>

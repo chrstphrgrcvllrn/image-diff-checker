@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Header from './components/Header.jsx';
 import Section from './components/Section.jsx';
 import UploadPanel from './components/UploadPanel.jsx';
+import { statusOf } from './status.js';
 
 const VIEWS = ['Side by side', 'Slider', 'Difference'];
-const FILTERS = ['All', 'Mismatches', 'Matches'];
+const FILTERS = ['All', 'Mismatches', 'Review', 'Matches'];
 const GROUPS = ['Group by size', 'Group by frame'];
 
 export default function App() {
@@ -40,8 +41,9 @@ export default function App() {
 
   const filtered = useMemo(() => {
     if (!items) return [];
-    if (filter === 'Mismatches') return items.filter((i) => !i.ok);
-    if (filter === 'Matches') return items.filter((i) => i.ok);
+    if (filter === 'Mismatches') return items.filter((i) => statusOf(i) === 'bad');
+    if (filter === 'Review') return items.filter((i) => statusOf(i) === 'review');
+    if (filter === 'Matches') return items.filter((i) => statusOf(i) === 'ok');
     return items;
   }, [items, filter]);
 
@@ -58,15 +60,16 @@ export default function App() {
       id: `${byFrame ? 'frame' : 'size'}-${key}`,
       title: byFrame ? `Frame ${key}` : key,
       items: [...list].sort((a, b) => (byFrame ? a.w * a.h - b.w * b.h : a.f - b.f)),
-      bad: list.filter((i) => !i.ok).length,
+      bad: list.filter((i) => statusOf(i) === 'bad').length,
+      review: list.filter((i) => statusOf(i) === 'review').length,
     }));
     if (byFrame) out.sort((a, b) => a.items[0].f - b.items[0].f);
     return out;
   }, [filtered, byFrame]);
 
   const counts = useMemo(() => {
-    const bad = filtered.filter((i) => !i.ok).length;
-    return { bad, good: filtered.length - bad };
+    const n = (s) => filtered.filter((i) => statusOf(i) === s).length;
+    return { bad: n('bad'), review: n('review'), good: n('ok') };
   }, [filtered]);
 
   return (
