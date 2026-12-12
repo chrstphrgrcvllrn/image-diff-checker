@@ -7,10 +7,12 @@ export default function Header({
     <header className="top">
       <div className="top-row">
         <h1>Image Diff Checker</h1>
+        <button type="button" className="btn primary load" onClick={onUpload}>
+          <span aria-hidden="true">⇪</span> Load images
+        </button>
         <Segmented label="View" options={views} value={view} onChange={onView} />
         <Segmented label="Filter" options={filters} value={filter} onChange={onFilter} />
         <Segmented label="Group" options={groups} value={group} onChange={onGroup} />
-        <button type="button" className="btn" onClick={onUpload}>Load images…</button>
         <span className="count" aria-live="polite">
           <b className="bad-text">{counts.bad} mismatch</b> ·{' '}
           <b className="warn-text">{counts.review} review</b> · <b className="ok-text">{counts.good} match</b>
